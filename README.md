@@ -1,3 +1,5 @@
+
+
 # k8s_kubeadm_install
 
 > 使用 Ansible + kubeadm 一键部署 Kubernetes 集群，支持 Ubuntu / CentOS，集成 Calico、Ingress、Prometheus、Harbor 等常用组件。
@@ -72,7 +74,12 @@ cp -r files/ansible /etc/
 
 ### 4. 配置 SSH 免密
 
-从 master1 的 root 用户免密访问所有节点（含自身）。
+在 master1 上生成密钥并分发至所有节点（含自身）：
+```bash
+ssh-keygen -t rsa -N '' -f ~/.ssh/id_rsa
+for i in master1 node1 node2; do ssh-copy-id root@$i; done
+# 注意：请根据实际节点名修改上述循环中的主机名列表
+```
 
 ### 5. 执行安装
 
